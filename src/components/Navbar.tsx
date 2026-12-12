@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { NAV_ITEMS } from '@/data/site';
+import { NAV_ITEMS, SITE_CONFIG } from '@/data/site';
+import { DownloadIcon } from './Icons';
 import { ThemeToggle } from './ThemeProvider';
 
 export function Navbar() {
@@ -325,7 +326,7 @@ export function Navbar() {
         <a
           href="#"
           className="nav__logo"
-          aria-label="Atikul Islam Munna home"
+          aria-label="Erize Rai home"
           onClick={(e) => {
             e.preventDefault();
             if (isMenuOpen) closeMobileMenu();
@@ -338,8 +339,8 @@ export function Navbar() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="nav__logo-icon"
-            src="/assets/icons/logo.png"
-            alt="Atikul Islam Munna logo"
+            src="/assets/icons/logo.svg"
+            alt="Erize Rai logo"
             loading="lazy"
             decoding="async"
             width={44}
@@ -383,6 +384,20 @@ export function Navbar() {
               </li>
             );
           })}
+          <li className="nav__item nav__item--cv">
+            <a
+              href={SITE_CONFIG.cvUrl}
+              download={SITE_CONFIG.cvFilename}
+              className="nav__link nav__link--cv"
+              aria-label="Download Erize Rai CV (PDF)"
+              onClick={() => {
+                if (isMenuOpen) closeMobileMenu();
+              }}
+            >
+              <DownloadIcon />
+              <span>Download CV</span>
+            </a>
+          </li>
           <li className="nav__item nav__item--theme">
             <ThemeToggle variant="desktop" />
           </li>

@@ -78,6 +78,72 @@ export function InfoIcon() {
   );
 }
 
+export function DownloadIcon({ className = 'nav__cv-icon' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      width={15}
+      height={15}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M8 2.25v7.5" />
+      <path d="M4.75 7.25 8 10.5l3.25-3.25" />
+      <path d="M2.75 11.75v1.25a1 1 0 0 0 1 1h8.5a1 1 0 0 0 1-1v-1.25" />
+    </svg>
+  );
+}
+
+export function DocumentIcon({ className = 'research-item__btn-icon' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      width={14}
+      height={14}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4 1.75h5.25L12.75 5.25v8.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z" />
+      <path d="M9.25 1.75v3.5h3.5" />
+      <path d="M5.5 8.25h5M5.5 10.75h3.5" />
+    </svg>
+  );
+}
+
+export function ExternalLinkIcon({ className = 'cert-item__btn-icon' }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 16 16"
+      width={14}
+      height={14}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M9.5 2.5h4v4" />
+      <path d="M13.5 2.5 7 9" />
+      <path d="M12.5 9.25v3.25a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3.25" />
+    </svg>
+  );
+}
+
 export function GhStatIcon({ kind }: { kind: 'repos' | 'contributions' | 'prs' | 'stars' }) {
   switch (kind) {
     case 'repos':

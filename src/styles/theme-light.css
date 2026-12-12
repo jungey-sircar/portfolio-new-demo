@@ -96,6 +96,33 @@ body.theme-light .nav__link--active {
   background: rgba(17, 17, 17, 0.14);
 }
 
+body.theme-light .nav__link--cv {
+  color: var(--color-primary-dark);
+  border-color: rgba(17, 17, 17, 0.26);
+  background: linear-gradient(
+    145deg,
+    rgba(17, 17, 17, 0.12) 0%,
+    rgba(17, 17, 17, 0.06) 100%
+  );
+  box-shadow:
+    0 4px 12px rgba(17, 17, 17, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+body.theme-light .nav__link--cv:hover,
+body.theme-light .nav__link--cv:focus-visible {
+  color: var(--color-primary-dark);
+  border-color: rgba(17, 17, 17, 0.4);
+  background: linear-gradient(
+    145deg,
+    rgba(17, 17, 17, 0.18) 0%,
+    rgba(17, 17, 17, 0.09) 100%
+  );
+  box-shadow:
+    0 6px 16px rgba(17, 17, 17, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
 body.theme-light .nav__link--active::after {
   background: var(--color-primary-dark);
 }
@@ -175,9 +202,9 @@ body.theme-light .hero {
 }
 
 body.theme-light .hero__contrib-grid {
-  opacity: 0.34;
-  filter: blur(1.8px) grayscale(0.2);
-  transform: scale(1.015);
+  opacity: 0.38;
+  filter: none;
+  transform: none;
 }
 
 body.theme-light .hero::before {
@@ -326,6 +353,7 @@ body.theme-light #projects,
 body.theme-light #experience,
 body.theme-light #opensource,
 body.theme-light #research,
+body.theme-light #certifications,
 body.theme-light #contact,
 body.theme-light .footer {
   background: linear-gradient(
@@ -346,6 +374,7 @@ body.theme-light #about .section__title,
 body.theme-light #projects .section__title,
 body.theme-light #opensource .section__title,
 body.theme-light #research .section__title,
+body.theme-light #certifications .section__title,
 body.theme-light #contact .section__title {
   color: var(--color-primary-dark);
 }
@@ -625,6 +654,7 @@ body.theme-light #about .education-item::before {
 }
 
 body.theme-light #about .education-item h4,
+body.theme-light #about .education-college,
 body.theme-light #about .education-degree,
 body.theme-light #about .education-date,
 body.theme-light #about .education-details {
@@ -635,7 +665,8 @@ body.theme-light .card--glass,
 body.theme-light .card--glass-dark,
 body.theme-light .project-card.card--glass,
 body.theme-light .research-item.card--glass,
-body.theme-light .research-thread.card--glass {
+body.theme-light .research-thread.card--glass,
+body.theme-light .cert-item.card--glass {
   background: linear-gradient(
     155deg,
     rgba(255, 255, 255, 0.82) 0%,
@@ -801,6 +832,110 @@ body.theme-light .research-item__link:hover {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66);
 }
 
+body.theme-light .research-item__pdf-btn {
+  color: var(--color-primary-dark);
+  border-color: rgba(17, 17, 17, 0.24);
+  background: linear-gradient(
+    145deg,
+    rgba(17, 17, 17, 0.11) 0%,
+    rgba(17, 17, 17, 0.05) 100%
+  );
+  box-shadow:
+    0 4px 10px rgba(17, 17, 17, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+body.theme-light .research-item__pdf-btn--secondary {
+  border-color: rgba(17, 17, 17, 0.16);
+  background: rgba(17, 17, 17, 0.04);
+  color: rgba(17, 17, 17, 0.82);
+}
+
+body.theme-light .research-item__pdf-btn:hover,
+body.theme-light .research-item__pdf-btn:focus-visible {
+  color: var(--color-primary-dark);
+  border-color: rgba(17, 17, 17, 0.38);
+  background: linear-gradient(
+    145deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.08) 100%
+  );
+  box-shadow:
+    0 6px 14px rgba(17, 17, 17, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body.theme-light .cert-item__badge {
+  border-color: rgba(17, 17, 17, 0.14);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(168, 168, 168, 0.22) 100%
+  );
+  color: var(--color-primary-dark);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body.theme-light .cert-item__issuer,
+body.theme-light .cert-item__title {
+  color: var(--color-primary-dark);
+}
+
+body.theme-light .cert-item__date,
+body.theme-light .cert-item__summary,
+body.theme-light .cert-item__credential {
+  color: rgba(17, 17, 17, 0.68);
+}
+
+body.theme-light .cert-item__topic {
+  border-color: rgba(17, 17, 17, 0.14);
+  background: rgba(17, 17, 17, 0.05);
+  color: rgba(17, 17, 17, 0.78);
+}
+
+body.theme-light .cert-item__credential code {
+  color: rgba(17, 17, 17, 0.88);
+  background: rgba(17, 17, 17, 0.06);
+}
+
+body.theme-light .cert-item__focus {
+  border-color: rgba(17, 17, 17, 0.14);
+  background: rgba(17, 17, 17, 0.05);
+  color: rgba(17, 17, 17, 0.78);
+}
+
+body.theme-light .cert-item__focus::before {
+  background: rgba(17, 17, 17, 0.72);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.1);
+}
+
+body.theme-light .cert-item__btn {
+  color: var(--color-primary-dark);
+  border-color: rgba(17, 17, 17, 0.24);
+  background: linear-gradient(
+    145deg,
+    rgba(17, 17, 17, 0.11) 0%,
+    rgba(17, 17, 17, 0.05) 100%
+  );
+  box-shadow:
+    0 4px 10px rgba(17, 17, 17, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+body.theme-light .cert-item__btn:hover,
+body.theme-light .cert-item__btn:focus-visible {
+  color: var(--color-primary-dark);
+  border-color: rgba(17, 17, 17, 0.38);
+  background: linear-gradient(
+    145deg,
+    rgba(17, 17, 17, 0.16) 0%,
+    rgba(17, 17, 17, 0.08) 100%
+  );
+  box-shadow:
+    0 6px 14px rgba(17, 17, 17, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
 body.theme-light .experience-toggle,
 body.theme-light .experience-toggle:hover {
   background: linear-gradient(
@@ -934,6 +1069,7 @@ html.perf-lite body.theme-light .project-card.card--glass,
 html.perf-lite body.theme-light .timeline-item.card--glass,
 html.perf-lite body.theme-light .research-item.card--glass,
 html.perf-lite body.theme-light .research-thread.card--glass,
+html.perf-lite body.theme-light .cert-item.card--glass,
 html.perf-lite body.theme-light .about__text {
   background:
     linear-gradient(
@@ -1057,6 +1193,7 @@ body.theme-light #skills::before,
 body.theme-light #projects::before,
 body.theme-light #opensource::before,
 body.theme-light #research::before,
+body.theme-light #certifications::before,
 body.theme-light #experience::before,
 body.theme-light #contact::before {
   background: linear-gradient(
@@ -1142,6 +1279,29 @@ body.theme-light #contact::after {
       145deg,
       rgba(255, 255, 255, 0.9) 0%,
       rgba(245, 245, 245, 0.78) 100%
+    );
+  }
+
+  body.theme-light .nav__menu .nav__link--cv {
+    color: var(--color-primary-dark);
+    border-color: rgba(17, 17, 17, 0.34);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(232, 232, 232, 0.84) 100%
+    );
+    box-shadow:
+      0 8px 20px rgba(17, 17, 17, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+
+  body.theme-light .nav__menu .nav__link--cv:hover,
+  body.theme-light .nav__menu .nav__link--cv:focus {
+    border-color: rgba(17, 17, 17, 0.46);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(224, 224, 224, 0.9) 100%
     );
   }
 }

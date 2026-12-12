@@ -217,7 +217,7 @@ export function ContactSection() {
                 <a
                   className="contact-icon-link contact-icon-link--email contact-card"
                   href={`mailto:${SITE_CONFIG.email}`}
-                  aria-label="Send email to Atikul Islam Munna"
+                  aria-label="Send email to Erize Rai"
                 >
                   <span
                     className="contact-icon-link__glyph contact-icon-link__glyph--email"
@@ -232,7 +232,7 @@ export function ContactSection() {
               <div
                 className="contact-methods contact-methods--dock"
                 role="group"
-                aria-label="Social and research profiles"
+                aria-label="Social and messaging profiles"
               >
                 {SOCIAL_LINKS.map((link) => (
                   <a

@@ -4,7 +4,7 @@ export interface AuthorSegment {
 }
 
 export interface ResearchItem {
-  status: 'review' | 'published' | 'preprint';
+  status: 'thesis' | 'termpaper' | 'seminar';
   statusLabel: string;
   title: string;
   authors: readonly AuthorSegment[];
@@ -12,77 +12,58 @@ export interface ResearchItem {
   venueSuffix: string;
   link?: string;
   linkAriaLabel?: string;
+  downloadFilename?: string;
 }
 
 export const RESEARCH_ITEMS: readonly ResearchItem[] = [
   {
-    status: 'review',
-    statusLabel: 'Under Review',
-    title: 'Artificial Dexterity: A Unified Survey of Robotic Hand Architectures, Multimodal Perception and Embodied AI',
+    status: 'thesis',
+    statusLabel: "Master's Thesis",
+    title:
+      'Enhancing Self-Supervised Video Representations with HAF-STD Net: A Comparative Evaluation Against VLM for Action Recognition',
     authors: [
-      { text: 'A. I. Munna', bold: true },
-      { text: ', S. Pramanik, M. A. Qayum and M. Sajjad' },
+      { text: 'Erize Rai', bold: true },
+      { text: ' · Supervised by Asst. Prof. Dr. Dhiraj Kedar Pandey' },
     ],
-    venueName: 'IEEE Robotics and Automation Magazine (RAM)',
-    venueSuffix: ', 2026.',
+    venueName:
+      'Central Department of Computer Science and Information Technology (IoST), Tribhuvan University',
+    venueSuffix: ', November 2026.',
+    link: '/assets/research/thesis.pdf',
+    linkAriaLabel:
+      "Open Master's Thesis PDF: Enhancing Self-Supervised Video Representations with HAF-STD Net: A Comparative Evaluation Against VLM for Action Recognition",
+    downloadFilename: 'Erize_Rai_Masters_Thesis.pdf',
   },
   {
-    status: 'published',
-    statusLabel: 'Published',
-    title: 'Edge-Native Autonomous Manipulation: A Hybrid Imitation-Reinforcement Learning Framework on Constrained Hardware',
+    status: 'termpaper',
+    statusLabel: 'Term Paper',
+    title: 'Road Accident Risk Prediction using Stacked Gradient Boosting Models',
     authors: [
-      { text: 'A. I. Munna', bold: true },
-      { text: ', G. M. Chishti, M. M. Saigal and S. Pramanik' },
+      { text: 'Erize Rai', bold: true },
+      { text: ' · Supervised by Asst. Prof. Bikash Balami' },
     ],
-    venueName: 'IEEE 4th International Conference on Artificial Intelligence, Blockchain and Internet of Things',
-    venueSuffix: ', 2026.',
-    link: 'https://ieeexplore.ieee.org/document/11771294/',
-    linkAriaLabel: 'Open IEEE Xplore link for Edge-Native Autonomous Manipulation publication',
+    venueName:
+      'Central Department of Computer Science and Information Technology (IoST), Tribhuvan University',
+    venueSuffix: ', December 2025.',
+    link: '/assets/research/erize%20rai%20term%20paper.pdf',
+    linkAriaLabel:
+      'Open Term Paper PDF: Road Accident Risk Prediction using Stacked Gradient Boosting Models',
+    downloadFilename: 'Erize_Rai_Term_Paper.pdf',
   },
   {
-    status: 'published',
-    statusLabel: 'Published',
-    title: 'Bone Fracture Detection Using Vision Transformers: A Comparative Analysis of the Pooling-based Vision Transformer (PiT) and the Causal Transformer (CaFormer) Models',
+    status: 'seminar',
+    statusLabel: 'Seminar Paper',
+    title:
+      'Skin Cancer Detection and Classification using FixMatch semi-supervised learning',
     authors: [
-      { text: 'A. I. Munna', bold: true },
-      { text: ', M. I. Khalil, A. Munna, A. Halder, S. Pramanik and A. F. H. Dhrubo' },
+      { text: 'Erize Rai', bold: true },
+      { text: ' · Supervised by Asst. Prof. Bikash Balami' },
     ],
-    venueName: '2nd IEEE Conference on Secure and Trustworthy Cyberinfrastructure for IoT and Microelectronics (SaTC)',
-    venueSuffix: ', 2026.',
-    link: 'https://ieeexplore.ieee.org/document/11542322/',
-    linkAriaLabel: 'Open IEEE Xplore link for Bone Fracture Detection Using Vision Transformers publication',
+    venueName:
+      'Central Department of Computer Science and Information Technology (IoST), Tribhuvan University',
+    venueSuffix: ', April 2025.',
+    link: '/assets/research/Seminar%20Erize.pdf',
+    linkAriaLabel:
+      'Open Seminar Paper PDF: Skin Cancer Detection and Classification using FixMatch semi-supervised learning',
+    downloadFilename: 'Erize_Rai_Seminar_Paper.pdf',
   },
-  {
-    status: 'published',
-    statusLabel: 'Published',
-    title: 'Feature Engineering and Ensemble Classifiers for Robust Cardiovascular Disease Detection',
-    authors: [
-      { text: 'R. R. Antu, ' },
-      { text: 'A. I. Munna', bold: true },
-      { text: ', M. I. Khalil, S. M. Abyad, S. Pramanik and A. F. H. Dhrubo' },
-    ],
-    venueName: '5th International Conference on Sentiment Analysis and Deep Learning (ICSADL)',
-    venueSuffix: ', 2026.',
-    link: 'https://ieeexplore.ieee.org/document/11451998/',
-    linkAriaLabel: 'Open IEEE Xplore link for cardiovascular disease detection publication',
-  },
-  {
-    status: 'preprint',
-    statusLabel: 'Preprint',
-    title: 'Bengali MemeNet (BMN): A Multimodal Framework for Sentiment Classification of Bengali Memes',
-    authors: [
-      { text: 'S. Pramanik, R. R. Antu, ' },
-      { text: 'A. I. Munna', bold: true },
-      { text: ', M. I. Khalil, S. M. Abyad, N. M. Sifat, A. F. H. Dhrubo, M. A. Qayum and M. Sajjad' },
-    ],
-    venueName: 'ResearchGate preprint',
-    venueSuffix: ', 2026.',
-    link: 'https://doi.org/10.13140/RG.2.2.15836.65921',
-    linkAriaLabel: 'Open ResearchGate preprint for Bengali Memes sentiment classification',
-  },
-];
-
-export const WORKS_IN_PROGRESS: readonly string[] = [
-  'ChainAttest: Cross-Chain Verification of Privacy-Preserving ML Attestations from Permissioned to Public Blockchains',
-  'HAMP: Hardware-Aware Mixed-Precision Quantization via Sensitivity-Guided Evolutionary Search',
 ];

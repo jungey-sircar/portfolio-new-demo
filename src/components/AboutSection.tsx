@@ -9,26 +9,15 @@ export function AboutSection() {
         <div className="section__content">
           <div className="about__text">
             <p>
-              I&apos;m an AI/ML Engineer building production computer vision pipelines and LLM
-              Systems. At{' '}
-              <a
-                href="https://www.thedataisland.com/"
-                className="about__link"
-                target="_blank"
-                rel="noopener"
-              >
-                The Data Island
-              </a>
-              , I work on Unilever Bangladesh&apos;s retail intelligence platform, where our
-              computer vision pipeline processes 1.5M+ field images each month across 600+ SKUs. My
-              work there spans production ML pipeline operations, model training, fine-tuning and
-              deployment and evolving our systems toward more scalable service-oriented
-              architectures.
+              I&apos;m an IT professional and a high school Computer Science teacher based in
+              Kathmandu. I teach networking, programming, IoT, and robotics.
             </p>
             <p>
-              Outside of that, I build agent harnesses, with a focus on what keeps them reliable:
-              sandboxed execution, cost limits and evaluation. I also contribute to open-source
-              machine learning projects and conduct academic research in deep learning and edge AI.
+              Outside the classroom, I work on freelance web/mobile app development and machine learning
+              projects. Collaborating with Bitcraft Technology and international clients, I build
+              responsive, scalable products using React Native, Next.js, and Django, while also
+              designing ML and DL models across healthcare, finance, transportation, and social
+              media. I&apos;m also actively studying cybersecurity and exploring the latest AI tools to keep my skills sharp and up-to-date.
             </p>
           </div>
           <div className="about__education">
@@ -36,6 +25,7 @@ export function AboutSection() {
               {EDUCATION_ITEMS.map((item) => (
                 <div key={item.institution} className="education-item">
                   <h4>{item.institution}</h4>
+                  {item.college && <p className="education-college">{item.college}</p>}
                   <p className="education-degree">{item.degree}</p>
                   <p className="education-date">{item.date}</p>
                   <p className="education-details">{item.details}</p>

@@ -38,10 +38,13 @@ function ExperienceCard({
     }
   };
 
+  const bullets = item.bullets ?? [];
+  const hasDetails = bullets.length > 0;
+
   return (
     <div className="timeline-item card card--glass">
       {withMarker && <div className="timeline-marker" />}
-      <div className="timeline-content">
+      <div className={`timeline-content${hasDetails ? '' : ' timeline-content--meta-only'}`}>
         <div className="timeline-meta">
           <span
             className={`timeline-date ${
@@ -51,65 +54,76 @@ function ExperienceCard({
             {item.date}
           </span>
           <h3 className="timeline-title">{item.title}</h3>
-          <h4 className="timeline-company">{item.company}</h4>
+          {item.company && <h4 className="timeline-company">{item.company}</h4>}
         </div>
-        <div className="timeline-description">
-          <div className="experience-disclosure-list">
-            <section
-              ref={disclosureRef}
-              className={`experience-disclosure${expanded ? ' is-expanded' : ''}`}
-            >
-              <button
-                ref={toggleRef}
-                type="button"
-                className="experience-toggle btn btn--small btn--glass"
-                aria-expanded={expanded}
-                aria-controls={item.panelId}
-                onClick={handleToggle}
+        {hasDetails && (
+          <div className="timeline-description">
+            <div className="experience-disclosure-list">
+              <section
+                ref={disclosureRef}
+                className={`experience-disclosure${expanded ? ' is-expanded' : ''}`}
               >
-                {item.disclosureLabel}
-              </button>
-              <div
-                id={item.panelId}
-                className={`experience-panel${panelOpenClass ? ' is-open' : ''}`}
-                hidden={!expanded}
-              >
-                <ul>
-                  {item.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              </div>
-            </section>
+                <button
+                  ref={toggleRef}
+                  type="button"
+                  className="experience-toggle btn btn--small btn--glass"
+                  aria-expanded={expanded}
+                  aria-controls={item.panelId}
+                  onClick={handleToggle}
+                >
+                  {item.disclosureLabel ?? 'Responsibilities'}
+                </button>
+                <div
+                  id={item.panelId}
+                  className={`experience-panel${panelOpenClass ? ' is-open' : ''}`}
+                  hidden={!expanded}
+                >
+                  <ul>
+                    {bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
 }
 
 export function ExperienceSection() {
+  const hasSecondary = SECONDARY_TIMELINE.length > 0;
+  const primaryTimeline = (
+    <div className="timeline">
+      {PRIMARY_TIMELINE.map((item, idx) => (
+        <React.Fragment key={item.id}>
+          {idx > 0 && <div className="timeline-link" aria-hidden="true" />}
+          <ExperienceCard item={item} withMarker />
+        </React.Fragment>
+      ))}
+    </div>
+  );
+
   return (
     <section className="section section--dark" id="experience">
       <div className="section__container">
         <h2 className="section__title">Experience</h2>
         <div className="section__content">
-          <div className="experience-columns">
-            <div className="timeline">
-              {PRIMARY_TIMELINE.map((item, idx) => (
-                <React.Fragment key={item.id}>
-                  {idx > 0 && <div className="timeline-link" aria-hidden="true" />}
-                  <ExperienceCard item={item} withMarker />
-                </React.Fragment>
-              ))}
+          {hasSecondary ? (
+            <div className="experience-columns">
+              {primaryTimeline}
+              <div className="experience-columns__divider" aria-hidden="true" />
+              <div className="timeline timeline--single">
+                {SECONDARY_TIMELINE.map((item) => (
+                  <ExperienceCard key={item.id} item={item} withMarker={false} />
+                ))}
+              </div>
             </div>
-            <div className="experience-columns__divider" aria-hidden="true" />
-            <div className="timeline timeline--single">
-              {SECONDARY_TIMELINE.map((item) => (
-                <ExperienceCard key={item.id} item={item} withMarker={false} />
-              ))}
-            </div>
-          </div>
+          ) : (
+            primaryTimeline
+          )}
         </div>
       </div>
     </section>

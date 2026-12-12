@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="er-silver" x1="16" y1="20" x2="104" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#ebebeb" />
+      <stop offset="100%" stop-color="#c6c6c6" />
+    </linearGradient>
+    <linearGradient id="er-silver-accent" x1="58" y1="22" x2="104" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7f7f7" />
+      <stop offset="100%" stop-color="#b8b8b8" />
+    </linearGradient>
+  </defs>
+
+  <!-- E: crisp architectural serif-accented glyph -->
+  <path
+    d="M19 28
+       C19 24.7, 21.7 22, 25 22
+       L52 22
+       L49 30.5
+       L29 30.5
+       L29 55
+       L48 55
+       L46.5 63.5
+       L29 63.5
+       L29 89.5
+       L50.5 89.5
+       C48 94.5, 44.5 98, 39.5 98
+       L25 98
+       C21.7 98, 19 95.3, 19 92
+       Z"
+    fill="url(#er-silver)"
+  />
+
+  <!-- R: balanced editorial bowl + sweeping leg -->
+  <path
+    d="M57 22
+       L78 22
+       C94.5 22, 103 30.5, 103 43.2
+       C103 54.4, 95.4 62.2, 81.5 64
+       L104 98
+       C97.8 98, 93.4 95.8, 90.2 91.2
+       L71.2 64.5
+       L66.8 64.5
+       L66.8 91.5
+       C66.8 95.4, 63.4 98, 57 98
+       Z
+       M66.8 30.5
+       L66.8 56.2
+       L77.2 56.2
+       C87.4 56.2, 93 51.4, 93 43.3
+       C93 35.3, 87.4 30.5, 77.2 30.5
+       Z"
+    fill="url(#er-silver-accent)"
+    fill-rule="evenodd"
+  />
+</svg>

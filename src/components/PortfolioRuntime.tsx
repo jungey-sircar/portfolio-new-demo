@@ -11,6 +11,7 @@ const ANIMATABLE_SELECTORS = [
   '.project-card',
   '.projects-subgroup',
   '.timeline-item',
+  '.cert-item',
   '.contact-card',
   '.social-links .btn',
 ];

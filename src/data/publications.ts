@@ -27,7 +27,7 @@ export interface PublicationData {
 export const PUBLICATIONS: Record<string, PublicationData> = {
   chainattest: {
     slug: 'chainattest',
-    pageTitle: 'ChainAttest | Atikul Islam Munna',
+    pageTitle: 'ChainAttest | Erize Rai',
     metaDescription:
       'A protocol for carrying machine-learning attestations and privacy-preserving evaluation claims across chains as typed, proof-backed evidence.',
     eyebrow: 'Research · 2026',
@@ -64,7 +64,7 @@ export const PUBLICATIONS: Record<string, PublicationData> = {
   },
   flightmight: {
     slug: 'flightmight',
-    pageTitle: 'flightMight | Atikul Islam Munna',
+    pageTitle: 'flightMight | Erize Rai',
     metaDescription:
       'A persistence-gated GPS spoofing detector that runs inside ArduPilot firmware on a custom STM32H743 flight controller.',
     eyebrow: 'Research · 2026',
@@ -101,7 +101,7 @@ export const PUBLICATIONS: Record<string, PublicationData> = {
   },
   resqswarm: {
     slug: 'resqswarm',
-    pageTitle: 'resQswarm | Atikul Islam Munna',
+    pageTitle: 'resQswarm | Erize Rai',
     metaDescription:
       'A multi-agent RL drone swarm for search and rescue that keeps working when its coordinating drone is lost or attacked.',
     eyebrow: 'Research · 2026',

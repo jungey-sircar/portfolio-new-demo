@@ -8,11 +8,11 @@ export function ProjectTopbar() {
   return (
     <header className="project-topbar">
       <div className="project-topbar__inner">
-        <Link href="/" className="project-topbar__home" aria-label="Atikul Islam Munna home">
+        <Link href="/" className="project-topbar__home" aria-label="Erize Rai home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/assets/icons/logo.png"
-            alt="Atikul Islam Munna logo"
+            alt="Erize Rai logo"
             width={40}
             height={40}
             decoding="async"

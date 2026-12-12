@@ -188,7 +188,7 @@ export default function RootLayout({
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
     image: `${SITE_CONFIG.url}assets/icons/logo.png`,
-    jobTitle: 'AI Engineer',
+    jobTitle: SITE_CONFIG.role,
     description:
       'AI-driven Software Engineer specializing in machine learning, deep learning and intelligent system design.',
     sameAs: SITE_CONFIG.sameAs,

@@ -52,7 +52,7 @@ body.theme-light .project-detail-page {
 }
 
 .project-topbar__home img {
-  border-radius: var(--radius-full);
+  border-radius: 10px;
 }
 
 .project-topbar__home:hover {

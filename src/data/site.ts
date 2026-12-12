@@ -10,36 +10,38 @@ export interface GithubStat {
 }
 
 export interface SocialLink {
-  id: 'linkedin' | 'scholar' | 'researchgate' | 'github' | 'discord';
+  id: 'linkedin' | 'github' | 'discord' | 'whatsapp';
   href: string;
   ariaLabel: string;
   glyphClass: string;
 }
 
 export const SITE_CONFIG = {
-  name: 'Atikul Islam Munna',
-  role: 'AI/ML Engineer',
+  name: 'Erize Rai',
+  role: 'IT Professional/Teacher',
   greeting: "Hi, I'm",
-  tagline: 'Computer Vision ✦ LLM Systems ✦ Edge AI',
+  tagline: 'Web/Mobile App Developer  ✦  AI/ML/DL',
   url: 'https://aimunna.me/',
   description:
-    'Atikul Islam Munna - AI-driven Software Engineer specializing in machine learning, deep learning and intelligent system design',
-  ogTitle: 'Atikul Islam Munna - AI Engineer Portfolio',
+    'Erize Rai - AI-driven Software Engineer specializing in machine learning, deep learning and intelligent system design',
+  ogTitle: 'Erize Rai - AI Engineer Portfolio',
   ogDescription:
     'AI Engineer portfolio featuring projects in computer vision, LLM systems, AI agents and applied ML engineering.',
-  siteName: 'Atikul Islam Munna Portfolio',
-  email: 'atikulxmunna@gmail.com',
+  siteName: 'Erize Rai Portfolio',
+  email: 'voidmaneric@gmail.com',
   emailMeta: 'Best for opportunities, collaborations and direct conversations.',
   contactIntro:
-    'Open to AI engineering roles, research collaborations and product-focused conversations. Reach out through any of the channels below.',
-  githubUsername: 'atikulmunna',
-  githubProfileUrl: 'https://github.com/atikulmunna',
-  copyright: '© 2026 Atikul Islam Munna. All rights reserved.',
+    'Open to AI engineering roles, website and mobile app development, research collaborations, and product-focused conversations. Reach out through any of the channels below.',
+  githubUsername: 'jungey-sircar',
+  githubProfileUrl: 'https://github.com/jungey-sircar',
+  cvUrl: '/assets/Erize_Rai_CV.pdf',
+  cvFilename: 'Erize_Rai_CV.pdf',
+  portraitUrl: '/assets/images/eric-portrait.jpg',
+  copyright: '© 2026 Erize Rai. All rights reserved.',
   sameAs: [
-    'https://github.com/atikulmunna',
-    'https://www.linkedin.com/in/aimunna',
-    'https://scholar.google.com/citations?hl=en&user=SRi5CiEAAAAJ',
-    'https://www.researchgate.net/profile/Atikul-Munna',
+    'https://www.linkedin.com/in/eric-rai-1ab90313b/',
+    'https://github.com/jungey-sircar',
+    'https://discord.com/users/1026411045440458843',
   ],
 } as const;
 
@@ -48,9 +50,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Tools' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#opensource', label: 'FOSS' },
   { href: '#research', label: 'Research' },
+  { href: '#certifications', label: 'Certifications' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -64,32 +65,26 @@ export const GITHUB_STATS: readonly GithubStat[] = [
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   {
     id: 'linkedin',
-    href: 'https://www.linkedin.com/in/aimunna',
+    href: 'https://www.linkedin.com/in/eric-rai-1ab90313b/',
     ariaLabel: 'Open LinkedIn profile',
     glyphClass: 'contact-icon-link__glyph--linkedin',
   },
   {
-    id: 'scholar',
-    href: 'https://scholar.google.com/citations?hl=en&user=SRi5CiEAAAAJ',
-    ariaLabel: 'Open Google Scholar profile',
-    glyphClass: 'contact-icon-link__glyph--scholar',
-  },
-  {
-    id: 'researchgate',
-    href: 'https://www.researchgate.net/profile/Atikul-Munna?ev=hdr_xprf',
-    ariaLabel: 'Open ResearchGate profile',
-    glyphClass: 'contact-icon-link__glyph--researchgate',
-  },
-  {
     id: 'github',
-    href: 'https://github.com/atikulmunna',
+    href: 'https://github.com/jungey-sircar',
     ariaLabel: 'Open GitHub profile',
     glyphClass: 'contact-icon-link__glyph--github',
   },
   {
     id: 'discord',
-    href: 'https://discord.gg/WhGUME8YGd',
-    ariaLabel: 'Join Discord server',
+    href: 'https://discord.com/users/1026411045440458843',
+    ariaLabel: 'Open Discord profile',
     glyphClass: 'contact-icon-link__glyph--discord',
+  },
+  {
+    id: 'whatsapp',
+    href: 'https://wa.me/9779804313364',
+    ariaLabel: 'Chat on WhatsApp',
+    glyphClass: 'contact-icon-link__glyph--whatsapp',
   },
 ];

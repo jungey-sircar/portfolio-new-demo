@@ -1,312 +1,112 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { HERO_CUBE_FRAMES } from '@/data/hero-cube-frames';
-import { GITHUB_STATS, SITE_CONFIG } from '@/data/site';
-import { GhStatIcon, GithubIcon } from './Icons';
+import { SITE_CONFIG } from '@/data/site';
+import { HeroLedGrid3D } from './HeroLedGrid3D';
+import { GithubIcon } from './Icons';
+import { PortfolioImage } from './PortfolioImage';
 
-interface Cell {
-  x: number;
-  y: number;
-  level: number;
-  glow: number;
-}
-
-function randomLevel(): number {
-  const roll = Math.random();
-  if (roll < 0.38) return 0;
-  if (roll < 0.66) return 1;
-  if (roll < 0.84) return 2;
-  if (roll < 0.95) return 3;
-  return 4;
-}
-
-function drawRoundedRect(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  r: number
-) {
-  const radius = Math.min(r, w * 0.5, h * 0.5);
-  ctx.beginPath();
-  ctx.moveTo(x + radius, y);
-  ctx.lineTo(x + w - radius, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
-  ctx.lineTo(x + w, y + h - radius);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
-  ctx.lineTo(x + radius, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
-  ctx.lineTo(x, y + radius);
-  ctx.quadraticCurveTo(x, y, x + radius, y);
-  ctx.closePath();
-}
-
-function HeroContributionGrid() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const hero = canvas.closest('.hero');
-    if (!hero) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const reduceMotion =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const performanceLite = document.documentElement.classList.contains('perf-lite');
-    const isEdge =
-      typeof navigator !== 'undefined' && /Edg\//.test(navigator.userAgent || '');
-    const frameIntervalMs = performanceLite ? 66 : isEdge ? 30 : 16.7;
-
-    let cells: Cell[] = [];
-    let rafId: number | null = null;
-    let isVisible = true;
-    let lastFrameTs = 0;
-    let scrollThrottleUntil = 0;
-    let width = 0;
-    let height = 0;
-    const cellSize = performanceLite ? 18 : 14;
-    const gap = performanceLite ? 5 : 3;
-
-    const isLightThemeActive = () =>
-      Boolean(document.body && document.body.classList.contains('theme-light'));
-
-    const drawCell = (cell: Cell, isStatic = false) => {
-      const base = 0.05 + cell.level * 0.08;
-      const flash = isStatic ? 0 : cell.glow * 0.88;
-      const alpha = Math.min(0.92, base + flash);
-      ctx.fillStyle = isLightThemeActive()
-        ? `rgba(17, 17, 17, ${alpha})`
-        : `rgba(245, 245, 245, ${alpha})`;
-      drawRoundedRect(ctx, cell.x, cell.y, cellSize, cellSize, 3);
-      ctx.fill();
-    };
-
-    const drawStatic = () => {
-      ctx.clearRect(0, 0, width, height);
-      for (let i = 0; i < cells.length; i += 1) {
-        drawCell(cells[i], true);
-      }
-    };
-
-    const setupCanvas = () => {
-      const rect = hero.getBoundingClientRect();
-      width = Math.max(1, Math.floor(rect.width));
-      height = Math.max(1, Math.floor(rect.height));
-      const dpr = performanceLite ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const cols = Math.max(8, Math.floor((width - gap) / (cellSize + gap)));
-      const rows = Math.max(6, Math.floor((height - gap) / (cellSize + gap)));
-      const gridWidth = cols * (cellSize + gap);
-      const gridHeight = rows * (cellSize + gap);
-      const offsetX = Math.max(0, (width - gridWidth) * 0.5);
-      const offsetY = Math.max(0, (height - gridHeight) * 0.5);
-
-      cells = [];
-      for (let row = 0; row < rows; row += 1) {
-        for (let col = 0; col < cols; col += 1) {
-          cells.push({
-            x: offsetX + col * (cellSize + gap),
-            y: offsetY + row * (cellSize + gap),
-            level: randomLevel(),
-            glow: 0,
-          });
-        }
-      }
-
-      if (reduceMotion) {
-        drawStatic();
-      }
-    };
-
-    const stop = () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      lastFrameTs = 0;
-    };
-
-    const animate = () => {
-      if (rafId !== null) return;
-      const tick = (ts: number) => {
-        rafId = requestAnimationFrame(tick);
-        const now =
-          typeof ts === 'number'
-            ? ts
-            : typeof performance !== 'undefined'
-              ? performance.now()
-              : Date.now();
-        let targetInterval = frameIntervalMs;
-        if (isEdge && now < scrollThrottleUntil) {
-          targetInterval = 52;
-        }
-        if (now - lastFrameTs < targetInterval) return;
-
-        lastFrameTs = now;
-        for (let i = 0; i < cells.length; i += 1) {
-          const cell = cells[i];
-          cell.glow *= 0.955;
-          const chance = 0.0007 + cell.level * 0.0009;
-          if (Math.random() < chance) {
-            const burst = 0.14 + cell.level * 0.13 + Math.random() * 0.14;
-            cell.glow = Math.max(cell.glow, burst);
-          }
-        }
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < cells.length; i += 1) {
-          drawCell(cells[i]);
-        }
-      };
-      rafId = requestAnimationFrame(tick);
-    };
-
-    setupCanvas();
-
-    let visibilityObserver: IntersectionObserver | null = null;
-    if ('IntersectionObserver' in window) {
-      visibilityObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            isVisible = entry.isIntersecting;
-            if (isVisible && !document.hidden && !reduceMotion) {
-              animate();
-            } else {
-              stop();
-            }
-          });
-        },
-        { threshold: 0.1 }
-      );
-      visibilityObserver.observe(hero);
-    }
-
-    const onResize = () => setupCanvas();
-    const onVisibility = () => {
-      if (document.hidden) {
-        stop();
-      } else if (isVisible && !reduceMotion) {
-        animate();
-      }
-    };
-    const onScroll = () => {
-      if (!isEdge) return;
-      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
-      scrollThrottleUntil = now + 170;
-    };
-    const onThemeChange = () => {
-      if (reduceMotion) {
-        drawStatic();
-      }
-    };
-
-    window.addEventListener('resize', onResize, { passive: true });
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('themechange', onThemeChange);
-
-    if (reduceMotion) {
-      drawStatic();
-    } else {
-      animate();
-    }
-
-    return () => {
-      stop();
-      visibilityObserver?.disconnect();
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('themechange', onThemeChange);
-    };
-  }, []);
-
-  return <canvas ref={canvasRef} className="hero__contrib-grid" aria-hidden="true" />;
-}
-
-function HeroAsciiCube({ isSplit }: { isSplit: boolean }) {
+function HeroPortrait({ isSplit }: { isSplit: boolean }) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
-  const artRef = useRef<HTMLPreElement | null>(null);
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
     if (!isSplit) return;
     const wrap = wrapRef.current;
-    const art = artRef.current;
-    if (!wrap || !art) return;
+    if (!wrap) return;
+    const hero = wrap.closest<HTMLElement>('.hero');
 
     const revealRaf = requestAnimationFrame(() => setRevealed(true));
 
     const reduceMotion =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: fine)').matches;
 
-    if (!HERO_CUBE_FRAMES.length || reduceMotion || !('requestAnimationFrame' in window)) {
+    if (reduceMotion || !finePointer || !('requestAnimationFrame' in window)) {
       return () => cancelAnimationFrame(revealRaf);
     }
 
-    const fps = 24;
-    const liteFps = 12;
-    let index = 0;
-    let running = false;
     let raf = 0;
-    let last = 0;
+    let tiltX = 0;
+    let tiltY = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
 
-    const tick = (now: number) => {
-      if (!running) return;
+    const tick = () => {
+      raf = 0;
       const lite = document.documentElement.classList.contains('perf-lite');
-      const interval = 1000 / (lite ? liteFps : fps);
-      if (now - last >= interval) {
-        last = now;
-        index = (index + 1) % HERO_CUBE_FRAMES.length;
-        art.textContent = HERO_CUBE_FRAMES[index];
+      if (lite) {
+        wrap.style.transform = '';
+        wrap.style.setProperty('--portrait-pointer-o', '0');
+        return;
       }
-      raf = requestAnimationFrame(tick);
+
+      tiltX += (targetTiltX - tiltX) * 0.1;
+      tiltY += (targetTiltY - tiltY) * 0.1;
+
+      const settled =
+        Math.abs(targetTiltX - tiltX) < 0.01 && Math.abs(targetTiltY - tiltY) < 0.01;
+      if (settled) {
+        tiltX = targetTiltX;
+        tiltY = targetTiltY;
+      }
+
+      if (tiltX === 0 && tiltY === 0 && targetTiltX === 0 && targetTiltY === 0) {
+        wrap.style.transform = '';
+      } else {
+        wrap.style.transform = `perspective(900px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
+      }
+
+      if (!settled) {
+        raf = requestAnimationFrame(tick);
+      }
     };
 
-    const start = () => {
-      if (running) return;
-      running = true;
-      last = 0;
-      raf = requestAnimationFrame(tick);
+    const scheduleTick = () => {
+      if (!raf) {
+        raf = requestAnimationFrame(tick);
+      }
     };
 
-    const stop = () => {
-      running = false;
-      cancelAnimationFrame(raf);
+    const onPointerMove = (e: PointerEvent) => {
+      if (!hero || document.documentElement.classList.contains('perf-lite')) return;
+      const rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+      targetTiltY = Math.max(-1, Math.min(1, nx)) * 4.5;
+      targetTiltX = Math.max(-1, Math.min(1, ny)) * -3.5;
+
+      const wrapRect = wrap.getBoundingClientRect();
+      if (wrapRect.width && wrapRect.height) {
+        const px = ((e.clientX - wrapRect.left) / wrapRect.width) * 100;
+        const py = ((e.clientY - wrapRect.top) / wrapRect.height) * 100;
+        wrap.style.setProperty('--portrait-pointer-x', `${Math.max(0, Math.min(100, px)).toFixed(2)}%`);
+        wrap.style.setProperty('--portrait-pointer-y', `${Math.max(0, Math.min(100, py)).toFixed(2)}%`);
+        wrap.style.setProperty('--portrait-pointer-o', '0.28');
+      }
+
+      scheduleTick();
     };
 
-    let observer: IntersectionObserver | null = null;
-    if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting) {
-            start();
-          } else {
-            stop();
-          }
-        },
-        { threshold: 0.05 }
-      );
-      observer.observe(wrap);
-    } else {
-      start();
-    }
+    const onPointerLeave = () => {
+      targetTiltX = 0;
+      targetTiltY = 0;
+      wrap.style.setProperty('--portrait-pointer-o', '0');
+      scheduleTick();
+    };
+
+    hero?.addEventListener('pointermove', onPointerMove, { passive: true });
+    hero?.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
     return () => {
       cancelAnimationFrame(revealRaf);
-      stop();
-      observer?.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      hero?.removeEventListener('pointermove', onPointerMove);
+      hero?.removeEventListener('pointerleave', onPointerLeave);
     };
   }, [isSplit]);
 
@@ -314,11 +114,17 @@ function HeroAsciiCube({ isSplit }: { isSplit: boolean }) {
     <div
       ref={wrapRef}
       className={`hero__portrait${revealed ? ' is-revealed' : ''}`}
-      aria-hidden="true"
     >
-      <pre ref={artRef} className="hero__portrait-art" data-hero-portrait>
-        {HERO_CUBE_FRAMES[0]}
-      </pre>
+      <div className="hero__portrait-frame">
+        <PortfolioImage
+          src={SITE_CONFIG.portraitUrl}
+          alt={SITE_CONFIG.name}
+          width={672}
+          height={1024}
+          className="hero__portrait-img"
+          loading="eager"
+        />
+      </div>
     </div>
   );
 }
@@ -399,7 +205,7 @@ export function HeroSection() {
 
   return (
     <section className={`hero section${isSplit ? ' hero--split' : ''}`} id="hero">
-      <HeroContributionGrid />
+      <HeroLedGrid3D />
       <div className="hero__container">
         <div className="hero__content">
           <h1 className="hero__title">
@@ -419,7 +225,7 @@ export function HeroSection() {
             <a href="#contact" className="btn btn--primary btn--glass btn--large">
               Get In Touch
             </a>
-            <a href="#projects" className="btn btn--secondary btn--glass btn--large">
+            <a href="#experience" className="btn btn--secondary btn--glass btn--large">
               View Work
             </a>
             <a
@@ -434,18 +240,7 @@ export function HeroSection() {
           </div>
         </div>
         <div className="hero__visual">
-          <HeroAsciiCube isSplit={isSplit} />
-          <ul className="hero__ghstats">
-            {GITHUB_STATS.map((stat) => (
-              <li key={stat.key} className="hero__ghstat">
-                <GhStatIcon kind={stat.key} />
-                <span className="hero__ghstat-num" data-github-stat={stat.key}>
-                  {stat.value}
-                </span>
-                <span className="sr-only">{stat.srLabel}</span>
-              </li>
-            ))}
-          </ul>
+          <HeroPortrait isSplit={isSplit} />
         </div>
       </div>
     </section>
