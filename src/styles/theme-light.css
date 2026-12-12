@@ -679,6 +679,22 @@ body.theme-light .cert-item.card--glass {
     inset 0 1px 0 rgba(255, 255, 255, 0.86);
 }
 
+body.theme-light .timeline-item.card--glass:hover,
+body.theme-light .timeline-item.card--glass:focus-within,
+body.theme-light .research-item.card--glass:hover,
+body.theme-light .research-item.card--glass:focus-within,
+body.theme-light .cert-item.card--glass:hover,
+body.theme-light .cert-item.card--glass:focus-within {
+  --liquid-edge: rgba(17, 17, 17, 0.34);
+  border-color: rgba(17, 17, 17, 0.3);
+  box-shadow:
+    0 0 0 1px rgba(17, 17, 17, 0.1),
+    0 0 22px rgba(17, 17, 17, 0.1),
+    0 16px 32px rgba(17, 17, 17, 0.14),
+    inset 0 0 14px rgba(255, 255, 255, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
 body.theme-light .project-card--featured-primary.card--glass {
   background: linear-gradient(
     155deg,

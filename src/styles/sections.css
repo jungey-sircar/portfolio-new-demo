@@ -5730,12 +5730,6 @@ body.theme-light .project-card__info-tags .tag:hover {
   }
 }
 
-.research-item.card--glass:hover {
-  box-shadow:
-    0 14px 30px rgba(17, 17, 17, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
-}
-
 .research-item::before {
   content: '';
   position: absolute;
@@ -6195,12 +6189,6 @@ body.theme-light .research-item__status {
     backdrop-filter: blur(var(--blur-lg)) saturate(122%);
     -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(122%);
   }
-}
-
-.cert-item.card--glass:hover {
-  box-shadow:
-    0 14px 30px rgba(17, 17, 17, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .cert-item__top {
@@ -6751,6 +6739,38 @@ body.theme-light .oss-item + .oss-item {
       rgba(255, 255, 255, calc(var(--liquid-pointer-o) * 0.18)) 24%,
       rgba(255, 255, 255, 0) 58%
     );
+}
+
+/* Shared subtle edge glow on hover/focus for Experience, Research Works, and Certifications cards */
+.timeline-item.card--glass,
+.research-item.card--glass,
+.cert-item.card--glass {
+  transition:
+    transform var(--transition-base) var(--easing-default),
+    box-shadow var(--transition-base) var(--easing-default),
+    border-color var(--transition-base) var(--easing-default);
+}
+
+.timeline-item.card--glass::after,
+.research-item.card--glass::after,
+.cert-item.card--glass::after {
+  transition: border-color var(--transition-base) var(--easing-default);
+}
+
+.timeline-item.card--glass:hover,
+.timeline-item.card--glass:focus-within,
+.research-item.card--glass:hover,
+.research-item.card--glass:focus-within,
+.cert-item.card--glass:hover,
+.cert-item.card--glass:focus-within {
+  --liquid-edge: rgba(255, 255, 255, 0.58);
+  border-color: rgba(245, 245, 245, 0.44);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 22px rgba(245, 245, 245, 0.14),
+    0 16px 34px rgba(0, 0, 0, 0.34),
+    inset 0 0 14px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 @keyframes timeline-light-rise {
@@ -8544,33 +8564,148 @@ html.perf-lite .research-thread__node {
 /* ===== Scroll Animations ===== */
 
 /**
- * Scroll animation utilities
- * Requirements: 7.3, 7.5, 7.6
+ * Modern scroll-reveal fly-in choreography
+ * Cards fly in horizontally/diagonally with spring deceleration while sections clip
+ * horizontal overflow cleanly so off-axis motion never triggers scrollbars.
  */
-.animate-on-scroll {
+.section {
+  overflow-x: clip;
+}
+
+.animate-on-scroll,
+.animate-on-scroll[data-reveal="rise"] {
+  --fly-x: 84px;
+  --fly-y: 34px;
   opacity: 0;
-  transform: translateY(24px);
+  transform: translate3d(0, 26px, 0);
+  filter: blur(3px);
+}
+
+.animate-on-scroll[data-reveal="title"] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  filter: blur(5px);
+}
+
+.animate-on-scroll[data-reveal="fly-left"] {
+  opacity: 0;
+  transform: translate3d(calc(var(--fly-x) * -1), var(--fly-y), 0) scale(0.94) rotateZ(-0.6deg);
+  filter: none;
+}
+
+.animate-on-scroll[data-reveal="fly-right"] {
+  opacity: 0;
+  transform: translate3d(var(--fly-x), var(--fly-y), 0) scale(0.94) rotateZ(0.6deg);
+  filter: none;
+}
+
+.animate-on-scroll[data-reveal="fly-up"] {
+  opacity: 0;
+  transform: translate3d(0, calc(var(--fly-y) + 22px), 0) scale(0.93);
+  filter: none;
+}
+
+.animate-on-scroll[data-reveal="pop"] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.86);
+  filter: none;
+}
+
+@media (max-width: 767px) {
+  .animate-on-scroll,
+  .animate-on-scroll[data-reveal] {
+    --fly-x: 48px;
+    --fly-y: 26px;
+  }
+}
+
+.animate-on-scroll.is-animating {
   transition:
-    opacity var(--transition-slow) var(--easing-out),
-    transform var(--transition-slow) var(--easing-out);
-  transition-delay: calc(var(--stagger-index, 0) * 60ms);
+    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 90ms);
   will-change: opacity, transform;
 }
 
-.animate-on-scroll.is-visible {
+.animate-on-scroll[data-reveal="pop"].is-animating {
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.34, 1.45, 0.64, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 75ms);
+}
+
+.animate-on-scroll.is-visible,
+.animate-on-scroll[data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  filter: none;
   will-change: auto;
 }
 
+/* Cascade skill chips right after their parent skill category slides in */
+.skill-category.animate-on-scroll:not(.is-visible) .skill-item {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.92);
+}
+
+.skill-category.animate-on-scroll.is-animating .skill-item {
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.34, 1.35, 0.64, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 65ms + var(--chip-index, 0) * 26ms);
+}
+
+.skill-category.animate-on-scroll.is-animating.is-visible .skill-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Spring pop-in on timeline markers as each experience card enters */
+.timeline-item.animate-on-scroll:not(.is-visible) .timeline-marker {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.35);
+}
+
+.timeline-item.animate-on-scroll.is-animating .timeline-marker {
+  transition:
+    opacity 420ms var(--easing-out),
+    transform 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 85ms + 110ms);
+}
+
+.timeline-item.animate-on-scroll.is-animating.is-visible .timeline-marker {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-on-scroll {
+  .animate-on-scroll,
+  .animate-on-scroll[data-reveal],
+  .skill-category.animate-on-scroll .skill-item,
+  .timeline-item.animate-on-scroll .timeline-marker {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
     transition-delay: 0ms;
     will-change: auto;
   }
+
+  .timeline-item.animate-on-scroll .timeline-marker {
+    transform: translateX(-50%);
+  }
+}
+
+html.perf-lite .animate-on-scroll,
+html.perf-lite .animate-on-scroll[data-reveal],
+html.perf-lite .skill-category.animate-on-scroll .skill-item {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+  transition-delay: 0ms;
+  will-change: auto;
 }
 
 /* ===========================================================================

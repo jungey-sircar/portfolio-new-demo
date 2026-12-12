@@ -2,18 +2,26 @@
 
 import { useEffect } from 'react';
 
-const ANIMATABLE_SELECTORS = [
-  '.section__title',
-  '.hero__content',
-  '.about__text p',
-  '.education-item',
-  '.skill-category',
-  '.project-card',
-  '.projects-subgroup',
-  '.timeline-item',
-  '.cert-item',
-  '.contact-card',
-  '.social-links .btn',
+type RevealVariant =
+  | 'title'
+  | 'fly-left'
+  | 'fly-right'
+  | 'fly-up'
+  | 'rise'
+  | 'pop';
+
+const REVEAL_RULES: readonly { selector: string; variant: RevealVariant | 'alternate' | 'trio' | 'contact' }[] = [
+  { selector: '.section__title', variant: 'title' },
+  { selector: '.about__text', variant: 'fly-left' },
+  { selector: '.about__text p', variant: 'rise' },
+  { selector: '.education-item', variant: 'fly-right' },
+  { selector: '.timeline-item', variant: 'alternate' },
+  { selector: '.skill-category', variant: 'fly-left' },
+  { selector: '.research-item', variant: 'alternate' },
+  { selector: '.cert-item', variant: 'trio' },
+  { selector: '.contact-intro', variant: 'rise' },
+  { selector: '.contact-card', variant: 'contact' },
+  { selector: '.contact-footer-text', variant: 'rise' },
 ];
 
 function supportsBackdropFilter(): boolean {
@@ -97,61 +105,138 @@ export function PortfolioRuntime() {
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(min-width: 1024px)').matches;
 
-    const elements: Element[] = [];
-    const seen = new Set<Element>();
-    ANIMATABLE_SELECTORS.forEach((selector) => {
-      document.querySelectorAll(selector).forEach((el) => {
-        if (!seen.has(el)) {
-          seen.add(el);
-          elements.push(el);
-        }
-      });
-    });
+    const elements: HTMLElement[] = [];
+    const seen = new Set<HTMLElement>();
+    const sectionBuckets = new Map<Element, HTMLElement[]>();
+    const settleTimers = new WeakMap<HTMLElement, number>();
 
-    elements.forEach((el, index) => {
-      el.classList.add('animate-on-scroll');
-      (el as HTMLElement).style.setProperty('--stagger-index', String(index % 8));
-    });
+    const registerElements = (observeNew: IntersectionObserver | null) => {
+      const newlyAdded: HTMLElement[] = [];
+
+      REVEAL_RULES.forEach(({ selector, variant }) => {
+        document.querySelectorAll<HTMLElement>(selector).forEach((el, matchIdx) => {
+          if (seen.has(el)) return;
+          seen.add(el);
+
+          let resolvedVariant: RevealVariant;
+          if (variant === 'alternate') {
+            resolvedVariant = matchIdx % 2 === 0 ? 'fly-left' : 'fly-right';
+          } else if (variant === 'trio') {
+            const mod = matchIdx % 3;
+            resolvedVariant = mod === 0 ? 'fly-left' : mod === 1 ? 'fly-up' : 'fly-right';
+          } else if (variant === 'contact') {
+            resolvedVariant = el.classList.contains('contact-icon-link--email') ? 'fly-up' : 'pop';
+          } else {
+            resolvedVariant = variant;
+          }
+
+          el.dataset.reveal = resolvedVariant;
+          el.classList.add('animate-on-scroll');
+          elements.push(el);
+          newlyAdded.push(el);
+
+          const bucketKey = el.closest('section') ?? document.body;
+          const bucket = sectionBuckets.get(bucketKey) ?? [];
+          const staggerIdx = resolvedVariant === 'title' ? 0 : Math.min(bucket.length, 8);
+          el.style.setProperty('--stagger-index', String(staggerIdx));
+          if (resolvedVariant !== 'title') {
+            bucket.push(el);
+            sectionBuckets.set(bucketKey, bucket);
+          }
+
+          if (selector === '.skill-category') {
+            el.querySelectorAll<HTMLElement>('.skill-item').forEach((chip, chipIdx) => {
+              chip.style.setProperty('--chip-index', String(Math.min(chipIdx, 10)));
+            });
+          }
+        });
+      });
+
+      if (observeNew) {
+        newlyAdded.forEach((el) => observeNew.observe(el));
+      }
+    };
+
+    registerElements(null);
+
+    const clearSettleTimer = (el: HTMLElement) => {
+      const id = settleTimers.get(el);
+      if (id !== undefined) {
+        window.clearTimeout(id);
+        settleTimers.delete(el);
+      }
+    };
+
+    const revealElement = (el: HTMLElement, animate: boolean) => {
+      clearSettleTimer(el);
+      if (!animate) {
+        el.classList.remove('is-animating');
+        el.classList.add('is-visible');
+        return;
+      }
+
+      if (el.classList.contains('is-visible')) return;
+      el.classList.add('is-animating');
+      window.requestAnimationFrame(() => {
+        if (!el.isConnected) return;
+        el.classList.add('is-visible');
+      });
+
+      const stagger = Number(el.style.getPropertyValue('--stagger-index') || 0);
+      const timerId = window.setTimeout(() => {
+        el.classList.remove('is-animating');
+        settleTimers.delete(el);
+      }, 1050 + stagger * 85);
+      settleTimers.set(el, timerId);
+    };
+
+    const resetElementBelowFold = (el: HTMLElement) => {
+      clearSettleTimer(el);
+      el.classList.remove('is-animating', 'is-visible');
+    };
 
     let scrollObserver: IntersectionObserver | null = null;
     if (prefersReducedMotion || isPerfLite() || !('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'));
+      elements.forEach((el) => revealElement(el, false));
     } else {
+      const vh = window.innerHeight || 800;
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.94) {
+          revealElement(el, rect.bottom > 0);
+        }
+      });
+
       scrollObserver = new IntersectionObserver(
-        (entries, observer) => {
+        (entries) => {
+          const currentVh = window.innerHeight || 800;
           entries.forEach((entry) => {
+            const target = entry.target as HTMLElement;
             if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
+              revealElement(target, true);
+            } else if (entry.boundingClientRect.bottom <= 0) {
+              // Ensure elements scrolled past from a jump stay visible when scrolling back up.
+              revealElement(target, false);
+            } else if (entry.boundingClientRect.top > currentVh * 1.12) {
+              // Quietly reset off-screen elements below so scrolling down again replays smoothly.
+              resetElementBelowFold(target);
             }
           });
         },
         {
           root: null,
-          rootMargin: '0px 0px -10% 0px',
-          threshold: 0.15,
+          rootMargin: '0px 0px -6% 0px',
+          threshold: 0.06,
         }
       );
 
       elements.forEach((el) => scrollObserver?.observe(el));
     }
 
-    // Also observe DOM mutations for elements inside newly revealed project panels/tabs
+    // Also observe DOM mutations for elements inside newly revealed panels/tabs
     const mutationObserver = new MutationObserver(() => {
       if (prefersReducedMotion || isPerfLite()) return;
-      ANIMATABLE_SELECTORS.forEach((selector) => {
-        document.querySelectorAll(selector).forEach((el) => {
-          if (!seen.has(el)) {
-            seen.add(el);
-            el.classList.add('animate-on-scroll');
-            (el as HTMLElement).style.setProperty(
-              '--stagger-index',
-              String(seen.size % 8)
-            );
-            scrollObserver?.observe(el);
-          }
-        });
-      });
+      registerElements(scrollObserver);
     });
     const mainEl = document.getElementById('main-content');
     if (mainEl) {
@@ -302,6 +387,7 @@ export function PortfolioRuntime() {
         window.removeEventListener('scroll', onEdgeScroll);
       }
       if (edgeScrollTimer) window.clearTimeout(edgeScrollTimer);
+      elements.forEach((el) => clearSettleTimer(el));
       scrollObserver?.disconnect();
       mutationObserver.disconnect();
       liquidCleanup.forEach((fn) => fn());
